@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXO | Biblioteca Digital</title>
+  <meta name="description" content="NEXO Library: busca libros, guarda tus favoritos y arma tu biblioteca personal.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brandmark">📚</span> NEXO LIBRARY</div>
+      <p class="muted">Tu universo personal de lecturas</p>
+      <hr>
+
+      <nav id="nav" aria-label="Navegación">
+        <button type="button" data-page="home">Inicio y búsqueda</button>
+        <button type="button" data-page="fav">❤️ Mis favoritos</button>
+        <button type="button" data-page="lib">📚 Mi biblioteca</button>
+        <button type="button" data-page="pop">🔥 Más consultados</button>
+      </nav>
+      <hr>
+
+      <h2 class="side-title">Explorar catálogo</h2>
+      <form id="searchForm" autocomplete="off">
+        <label for="field">Buscar por</label>
+        <select id="field">
+          <option>Todos los campos</option>
+          <option>Título</option>
+          <option>Autor</option>
+          <option>Tema</option>
+        </select>
+
+        <label for="term">Palabra clave</label>
+        <input id="term" type="text" placeholder="Ej. Gabriel García Márquez">
+
+        <label for="limit">Resultados: <output id="limitOut">15</output></label>
+        <input id="limit" type="range" min="5" max="30" step="5" value="15">
+
+        <button class="btn primary wide" type="submit">✦ Buscar en NEXO</button>
+      </form>
+      <hr>
+
+      <h2 class="side-title">✨ Explora por inspiración</h2>
+      <p class="muted">Elige una temática y descubre nuevas lecturas</p>
+      <div class="topics" id="topics">
+        <button type="button" class="btn" data-topic="science fiction">🚀 Ciencia ficción</button>
+        <button type="button" class="btn" data-topic="romance">💗 Romance</button>
+        <button type="button" class="btn" data-topic="mystery">🕵️ Misterio</button>
+        <button type="button" class="btn" data-topic="history">🌎 Historia</button>
+        <button type="button" class="btn" data-topic="fantasy">🧙 Fantasía</button>
+        <button type="button" class="btn" data-topic="horror">👻 Terror</button>
+        <button type="button" class="btn" data-topic="technology">💻 Tecnología</button>
+      </div>
+      <hr>
+
+      <p class="muted">Datos bibliográficos: Open Library</p>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="kicker">NEXO LIBRARY · TU ESPACIO DE LECTURA</div>
+        <h1>Las historias que amas,<br>en un solo lugar.</h1>
+        <p>Descubre nuevas lecturas, guarda tus libros favoritos y construye tu propia biblioteca digital.</p>
+      </section>
+
+      <div id="view" aria-live="polite"></div>
+
+      <hr>
+      <p class="muted">NEXO LIBRARY 2.0 · HTML · CSS · JavaScript · Python en Vercel · Open Library API</p>
+    </main>
+  </div>
+
+  <dialog id="detail" aria-label="Ficha del libro"></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
